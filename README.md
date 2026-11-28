@@ -7,8 +7,8 @@ Plataforma web integral para la administración, venta y control financiero de s
 ## 🚀 Arquitectura y Tecnologías
 
 - **Monorepo:**
-  - `/backend`: API de alto rendimiento con **FastAPI**, **SQLAlchemy**, **Pydantic v2**, autenticación JWT y base de datos SQLite en docker.
-  - `/frontend`: Aplicación web moderna construida con **Next.js (App Router)**, **React 18**, **Tailwind CSS**, **Lucide Icons** y **html-to-image**.
+  - `/backend`: API de alto rendimiento con **FastAPI**, **SQLAlchemy**, **Pydantic v2**, autenticación JWT y base de datos SQLite en docker. Ver [`backend/README.md`](backend/README.md).
+  - `/frontend`: Aplicación web moderna construida con **Next.js (App Router)**, **React 18**, **Tailwind CSS**, **Lucide Icons** y **html-to-image**. Ver [`frontend/README.md`](frontend/README.md).
 - **Sistema de Diseño e Identidad Visual (Modo Claro Fintech Premium):**
   - **Fondo Base (Canvas):** `#F4F7FA` (Gris acero ultra claro).
   - **Superficies / Cards / Modales:** `#FFFFFF` con bordes `#DCE4EE` y sombras sutiles pizarra.
@@ -28,6 +28,7 @@ python -m pip install -r backend/requirements.txt
 python backend/run.py
 ```
 > El backend se iniciará en `http://localhost:8000` con documentación Swagger interactiva en `http://localhost:8000/docs`.
+> `/docs`, `/redoc` y `/openapi.json` usan Basic Auth si `DOCS_USERNAME` y `DOCS_PASSWORD` están definidas; si no, quedan abiertos en desarrollo.
 > Inicializa automáticamente datos semilla en memoria (rifa activa, boletos apartados, pagos multimoneda y tasas de cambio oficiales).
 
 ### 2. Iniciar el Frontend (Next.js)

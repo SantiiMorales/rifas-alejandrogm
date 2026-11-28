@@ -6,7 +6,12 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=sqlite:///./data/rifas.db
-      - SECRET_KEY=${SECRET_KEY:-change-this-secret-key-in-production}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-change-this-strong-password-in-production}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-this-jwt-secret-key-in-production}
+      - JWT_EXPIRE_HOURS=${JWT_EXPIRE_HOURS:-168}
+      - DOCS_USERNAME=${DOCS_USERNAME:-}
+      - DOCS_PASSWORD=${DOCS_PASSWORD:-}
     volumes:
       - rifas_data:/app/data
     restart: unless-stopped
