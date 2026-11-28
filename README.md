@@ -7,7 +7,7 @@ Plataforma web integral para la administración, venta y control financiero de s
 ## 🚀 Arquitectura y Tecnologías
 
 - **Monorepo:**
-  - `/backend`: API de alto rendimiento con **FastAPI**, **SQLAlchemy**, **Pydantic v2**, autenticación JWT y base de datos SQLite en memoria con inicialización de datos semilla.
+  - `/backend`: API de alto rendimiento con **FastAPI**, **SQLAlchemy**, **Pydantic v2**, autenticación JWT y base de datos SQLite en docker.
   - `/frontend`: Aplicación web moderna construida con **Next.js (App Router)**, **React 18**, **Tailwind CSS**, **Lucide Icons** y **html-to-image**.
 - **Sistema de Diseño e Identidad Visual (Modo Claro Fintech Premium):**
   - **Fondo Base (Canvas):** `#F4F7FA` (Gris acero ultra claro).
@@ -39,10 +39,6 @@ npm run dev
 > El frontend se iniciará en `http://localhost:3000`.
 
 ---
-
-## 🔐 Credenciales del Administrador
-- **Usuario:** `admin`
-- **Contraseña:** `admin123`
 
 ---
 
