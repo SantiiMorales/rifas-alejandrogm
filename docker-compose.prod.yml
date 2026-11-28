@@ -1,0 +1,21 @@
+name: rifas
+
+services:
+  rifas-api:
+    build: ./backend
+    container_name: rifas-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /srv/data/rifas:/app/data
+    mem_limit: 256m
+    networks:
+      - proxy
+    environment:
+      - DOCS_USERNAME=${DOCS_USERNAME}
+      - DOCS_PASSWORD=${DOCS_PASSWORD}
+
+networks:
+  proxy:
+    external: true

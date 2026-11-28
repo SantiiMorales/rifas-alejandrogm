@@ -41,6 +41,17 @@ npm run dev
 
 ---
 
+## 🚢 Despliegue en Producción (VPS)
+
+El backend de producción se despliega en `/srv/apps/rifas` con Docker Compose usando `docker-compose.prod.yml` (servicio `rifas-api`, red externa `proxy` y datos persistidos en `/srv/data/rifas`):
+
+```bash
+cd /srv/apps/rifas
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+> Caddy debe apuntar a `rifas-api:8000` dentro de la red `proxy`. `docker-compose.yml` es solo para desarrollo local.
+
 ---
 
 ## 📋 Módulos y Funcionalidades Principales

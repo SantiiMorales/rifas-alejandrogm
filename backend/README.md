@@ -139,7 +139,7 @@ python backend/tests/verify_api.py
 
 La suite usa `httpx.ASGITransport` contra la app y valida health, autenticación, creación de rifas, boletos y finanzas.
 
-## Docker
+## Docker (desarrollo)
 
 ```powershell
 docker compose up -d --build
@@ -149,10 +149,12 @@ El contenedor expone el puerto `8000` y persiste SQLite en el volumen `rifas_dat
 
 ## Despliegue en el VPS
 
-El repositorio de producción vive en `/srv/apps/rifas` y se ejecuta con Docker Compose. Las variables sensibles se definen en `/srv/apps/rifas/.env`; ese archivo no se versiona.
+El repositorio de producción vive en `/srv/apps/rifas` y se despliega con `docker-compose.prod.yml`. Ese archivo define el servicio `rifas-api` (nombre de contenedor estable), la red externa `proxy`, el bind mount `/srv/data/rifas:/app/data` y las variables desde `/srv/apps/rifas/.env`.
 
 ```bash
 cd /srv/apps/rifas
-docker compose up -d --build
-docker compose logs -f api
+docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml logs -f rifas-api
 ```
+
+Caddy debe apuntar a `rifas-api:8000` dentro de la red `proxy`. No usar `docker-compose.yml` en producción: ese archivo es solo para desarrollo local.
